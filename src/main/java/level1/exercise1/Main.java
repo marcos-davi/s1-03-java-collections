@@ -1,6 +1,5 @@
 package level1.exercise1;
 
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -21,7 +20,6 @@ public class Main {
         months.add(new Month("October"));
         months.add(new Month("November"));
         months.add(new Month("December"));
-
 
         System.out.println("--- ArrayList without August (" + months.size() + " elements) ---");
         System.out.println(months);
