@@ -1,6 +1,13 @@
 package level1.exercise3;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
+import java.util.Locale;
+
 
 public class CapitalGame {
     public static final int QUESTIONS_PER_GAME = 10;
@@ -47,6 +54,6 @@ public class CapitalGame {
         return CountryLoader.formatDisplayName(value)
                 .trim()
                 .replaceAll("\\s+", " ")
-                .toLowerCase();
+                .toLowerCase(Locale.ROOT);
     }
 }
