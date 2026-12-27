@@ -36,7 +36,7 @@ public class CountryLoader {
 
         } catch (IOException e) {
             throw new IllegalStateException(
-                    "Error reading " + COUNTRIES_RESOURCE + e);
+                    "Error reading " + COUNTRIES_RESOURCE, e);
         }
 
         return countriesMap;
