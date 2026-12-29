@@ -13,6 +13,11 @@ public class Contact {
         return name;
     }
 
+    public Contact setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+        return this;
+    }
+
     public String getPhoneNumber() {
         return phoneNumber;
     }

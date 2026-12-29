@@ -83,7 +83,37 @@ public class ContactManager {
             }
         }
         return true;
+    }
 
+    public boolean updateContact(String name, String newPhoneNumber) throws IOException {
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+        if (newPhoneNumber == null || newPhoneNumber.isBlank()) {
+            return false;
+        }
+        List<Contact> contacts = getAllContacts();
+        Contact contactToUpdate = null;
+        for (Contact contact : contacts) {
+            if (name.equalsIgnoreCase(contact.getName())){
+                contact.setPhoneNumber(newPhoneNumber);
+                contactToUpdate = contact;
+                break;
+            }
+        }
+       if(contactToUpdate == null) {
+           return false;
+       }
+       try(BufferedWriter writer = new BufferedWriter(
+               new FileWriter(FILE_TO_WRITE))) {
+           for (Contact contact : contacts){
+               writer.write(contact.getName() + "; "
+                       + contact.getPhoneNumber());
+               writer.newLine();
+           }
+       }
+
+        return true;
     }
 }
 
