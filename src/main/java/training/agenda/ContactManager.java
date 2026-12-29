@@ -58,6 +58,33 @@ public class ContactManager {
         }
         return null;
     }
+
+    public boolean removeContact(String name) throws IOException {
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+        List<Contact> contacts = getAllContacts();
+        Contact contactToRemove = null;
+        for (Contact contact : contacts) {
+            if (name.equalsIgnoreCase(contact.getName())) {
+                contactToRemove = contact;
+                break;
+            }
+        }
+        if (contactToRemove == null) {
+            return false;
+        }
+        contacts.remove(contactToRemove);
+        try (BufferedWriter writer = new BufferedWriter(
+                new FileWriter(FILE_TO_WRITE))) {
+            for (Contact contact : contacts) {
+                writer.write(contact.getName() + "; " + contact.getPhoneNumber());
+                writer.newLine();
+            }
+        }
+        return true;
+
+    }
 }
 
 
