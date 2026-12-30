@@ -1,5 +1,6 @@
 package training.agenda;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -37,6 +38,24 @@ public class Main {
     }
 
     private static void handledAddContact(ContactManager manager, Scanner scanner) {
+        System.out.println("Enter a name.");
+        String name = scanner.nextLine();
+        if (name.isBlank()) {
+            System.out.println("Name cannot be empty.");
+            return;
+        }
+        System.out.println("Enter a phone number.");
+        String phoneNumber = scanner.nextLine();
+        if (phoneNumber.isBlank()){
+            System.out.println("Phone number cannot be empty.");
+            return;
+        }
+        try {
+            manager.addContact(name, phoneNumber);
+            System.out.println("Contact added correctly");
+        } catch (IOException e) {
+            System.out.println("Error saving contact: " + e.getMessage());
+        }
     }
 
     private static void showMenu() {
