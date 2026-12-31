@@ -1,6 +1,7 @@
 package training.agenda;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -13,7 +14,7 @@ public class Main {
             int option = readInt(scanner);
             switch (option) {
                 case 1 -> handledAddContact(manager, scanner);
-                case 2 -> handledShowContacts(manager, scanner);
+                case 2 -> handledShowContacts(manager);
                 case 3 -> handledFindContacts(manager, scanner);
                 case 4 -> handledUpdatePhoneNumber(manager, scanner);
                 case 5 -> handledRemoveContact(manager, scanner);
@@ -34,7 +35,21 @@ public class Main {
     private static void handledFindContacts(ContactManager manager, Scanner scanner) {
     }
 
-    private static void handledShowContacts(ContactManager manager, Scanner scanner) {
+    private static void handledShowContacts(ContactManager manager) {
+        try {
+            List<Contact> allContacts = manager.getAllContacts();
+            if (allContacts.isEmpty()) {
+                System.out.println("No contacts found.");
+                return;
+            }
+            for (Contact contact : allContacts) {
+                System.out.println(
+                        contact.getName() + " - " + contact.getPhoneNumber());
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error reading contacts: " + e.getMessage());
+        }
     }
 
     private static void handledAddContact(ContactManager manager, Scanner scanner) {
@@ -46,7 +61,7 @@ public class Main {
         }
         System.out.println("Enter a phone number.");
         String phoneNumber = scanner.nextLine();
-        if (phoneNumber.isBlank()){
+        if (phoneNumber.isBlank()) {
             System.out.println("Phone number cannot be empty.");
             return;
         }
